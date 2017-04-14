@@ -1,0 +1,24 @@
+# Software for Creating GUI
+The GUI of the application includes 4 main blocks which are temperature curve, thermometer, automatic controller and manual controller
+
+## Setting Layout
+[QWidget](http://doc.qt.io/qt-4.8/qwidget.html) class is used to provide interface objects for all components in GUI. First of all, [QHBoxLayout](http://doc.qt.io/qt-4.8/qhboxlayout.html) and [QVBoxLayout](http://doc.qt.io/qt-4.8/qvboxlayout.html) are used to set the frame. The temperature curve is at the left side of the screen while other components are at right side. 
+
+Use [QwtPlot](http://qwt.sourceforge.net/class_qwt_plot.html) and [QwtPlotCurve](http://qwt.sourceforge.net/class_qwt_plot_curve.html) to plot the water temperature curve.
+Moreover, use [QwtThermo](http://qwt.sourceforge.net/class_qwt_thermo.html) to create a thermometer to show temperature.
+Buttons in automatic controller are created to change the water temperature by controlling heater.
+[QwtKnob](http://qwt.sourceforge.net/class_qwt_knob.html) is created for manual controller, the aimed temperature can be set here.
+Leveraging [QGroupBox](http://doc.qt.io/qt-4.8/qgroupbox.html), thermometer and controllers can be places in different boxes. 
+
+In addition, [setStyleSheet](http://doc.qt.io/qt-4.8/stylesheet-examples.html) is used to set the background of components.
+
+## Block 1: Temperature Curve
+
+
+## Block 2: Thermometer
+
+
+## Block 3: Automatic Controller
+In this block, [QPushButton](http://doc.qt.io/qt-4.8/qpushbutton.html)s are created to control the water temperature, for example, Button1 is created as: `     QPushButton *Button1 = new QPushButton(tr("20\260C"));`. The signal of Button1 is created as : `connect(Button1,SIGNAL(clicked()),SLOT(startProcess1()));`. When click the Button1, a temperature value will be set to 20 in function `startProcess1()`. Then, the output signal will be sent to heater. If the water temperature is less than 20 degrees, the status of heater will be on. If it is less than 20 degrees, the status will be off. Therefore, the water can remain about 20 degrees.
+Afterwards, 
+## Block 4: Manual Controller
