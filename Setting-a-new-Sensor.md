@@ -26,7 +26,9 @@ Connect the sensor as it is described:
 5. Place a 4.7kΩ resistor between DS18B20 Data(Pin 2) and the positive rail.
 6. Finally, connect DS18B20 Data [Pin 2] to GPIO 4 [Pin 7] with a jumper wire.
 
-![Connections between the raspberry Pi and the DS18B20 sensor.](http://reuk.co.uk//OtherImages/raspberry-pi-ds18b20-connections.jpg)
+Connections between the raspberry Pi and the DS18B20 sensor:
+![Connections](http://reuk.co.uk//OtherImages/raspberry-pi-ds18b20-connections.jpg)
+
 ## Programming
 
 
