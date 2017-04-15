@@ -4,13 +4,17 @@ The GUI of the application includes 4 main blocks which are temperature curve, m
 ## Setting Layout
 [QWidget](http://doc.qt.io/qt-4.8/qwidget.html) class is used to provide interface objects for all components in GUI. First of all, [QHBoxLayout](http://doc.qt.io/qt-4.8/qhboxlayout.html) and [QVBoxLayout](http://doc.qt.io/qt-4.8/qvboxlayout.html) are used to set the frame. The temperature curve is at the left side of the screen while other components are at right side. 
 
-Use [QwtPlot](http://qwt.sourceforge.net/class_qwt_plot.html) and [QwtPlotCurve](http://qwt.sourceforge.net/class_qwt_plot_curve.html) to plot the water temperature curve.
-Moreover, use [QwtThermo](http://qwt.sourceforge.net/class_qwt_thermo.html) to create a thermometer to show temperature.
-Buttons in automatic controller are created to change the water temperature by controlling heater.
-[QwtKnob](http://qwt.sourceforge.net/class_qwt_knob.html) is created for manual controller, the aimed temperature can be set here.
-Leveraging [QGroupBox](http://doc.qt.io/qt-4.8/qgroupbox.html), thermometer and controllers can be places in different boxes. 
+The layout of GUI is shown as follow:
 
+Figure 1: Smart Water Heater layout
+
+In Figure 1, use [QwtPlot](http://qwt.sourceforge.net/class_qwt_plot.html) and [QwtPlotCurve](http://qwt.sourceforge.net/class_qwt_plot_curve.html) to plot the water temperature curve.
+Moreover, buttons in automatic controller are created to change the water temperature by controlling heater.
+[QwtKnob](http://qwt.sourceforge.net/class_qwt_knob.html) is created for manual controller, the aimed temperature can be set here.
+Furthermore, use [QwtThermo](http://qwt.sourceforge.net/class_qwt_thermo.html) to create a thermometer to show temperature.
+Leveraging [QGroupBox](http://doc.qt.io/qt-4.8/qgroupbox.html), thermometer and controllers can be places in different boxes. 
 In addition, [setStyleSheet](http://doc.qt.io/qt-4.8/stylesheet-examples.html) is used to set the background of components.
+
 
 ## Block 1: Temperature Curve
 
