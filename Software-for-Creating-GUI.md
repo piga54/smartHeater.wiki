@@ -17,16 +17,13 @@ In addition, [setStyleSheet](http://doc.qt.io/qt-4.8/stylesheet-examples.html) i
 
 
 ## Block 1: Temperature Curve
-First, set the axis of the plot (temperature-time). To plot the temperature in real time, the function `timerEvent( QTimerEvent * )`is called frequently. As the temperature value is read in the function `double test (double *a)`, a pointer is used to store the data.
+First, set the axis of the plot (temperature-time). To plot the temperature in real time, the function `timerEvent( QTimerEvent * )`is called frequently. As the temperature value is read in the function `double test (double *a)`, a pointer is used to store the data. Afterwards, using `double inVal =test(&a);` to put temperature value to a variable "inVal", then plot the value in graph, every input will make the curve move one step to left side. Therefore, the temperature can be plotted in real time.
 
 ## Block 2: Monitor
 As it is said in the title, this block is for monitoring purposes. It contains a LED (made with a Push Button) that indicates whether the heater is on or off, a label displaying the current temperature, and a thermometer.
 
-
-
 ## Block 3: Automatic Controller
-In this block, [QPushButton](http://doc.qt.io/qt-4.8/qpushbutton.html)s are created to control the water temperature. There are three buttons for setting a desired temperature: 20°C, 40°C, and 60°C. For example, Button1 is created as: `     QPushButton *Button1 = new QPushButton(tr("20\260C"));`. The signal of Button1 is created as : `connect(Button1,SIGNAL(clicked()),SLOT(startProcess1()));`. When click the Button1, a temperature value will be set to 20 in function `startProcess1()`. Then, the output signal will be sent to heater. If the water temperature is less than 20 degrees, the status of heater will be on. If it is less than 20 degrees, the status will be off. Therefore, the water can remain about 20 degrees.
+In this block, [QPushButton](http://doc.qt.io/qt-4.8/qpushbutton.html)s are created to control the water temperature. There are three buttons for setting a desired temperature: 20°C, 40°C, and 60°C. For example, Button1 is created as: `     QPushButton *Button1 = new QPushButton(tr("20\260C"));`. The signal of Button1 is created as : `connect(Button1,SIGNAL(clicked()),SLOT(startProcess1()));`. When click the Button1, a temperature value will be set to 20 in function `startProcess1()`. Then, the output signal will be sent to heater. If the water temperature is less than 20 degrees, the status of heater will be on. If it is less than 20 degrees, the status will be off. Therefore, the water can remain about 20 degrees. There is also a *TURN OFF* button for turning off the heater immediately no matter what.
 
-There is also a *TURN OFF* button for turning off the heater immediately no matter what.
-Afterwards, 
 ## Block 4: Manual Controller
+[QwtKnob](http://qwt.sourceforge.net/class_qwt_knob.html) is used to create a new knob to manually set the aimed water temperature, the range is set from 0 to 80 degrees. Here, the current value of the knob is also displayed to the screen which is easier for users to see the specific temperature.
