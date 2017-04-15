@@ -31,4 +31,30 @@ Connections between the raspberry Pi and the DS18B20 sensor:
 
 ## Programming
 
+In the terminal, write the following code:
 
+```
+sudo modprobe w1-gpio
+sudo modprobe w1-therm
+cd /sys/bus/w1/devices/
+ls
+```
+
+After those lines, the name's device should be visible as a format **28-xxxxxxxxxxxx**. For instance, the project sensor is *28-001522141bee*. The user must go to the folder device:
+
+```
+cd 28-001522141bee
+```
+
+The sensor periodically writes to the *w1_slave* file, so we simply use the cat command to read it.
+
+```
+cat w1_slave
+```
+
+This displays the following two lines of text. The output **t=** shows the temperature in degrees Celsius. A decimal point is needed after the first two digits. The temperature reading for this example is 24.125 degrees Celsius.
+
+```
+72 01 4b 46 7f ff 0e 10 57 : crc=57 YES
+72 01 4b 46 7f ff 0e 10 57 t=24125 
+```
