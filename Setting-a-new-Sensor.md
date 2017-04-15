@@ -52,7 +52,7 @@ The sensor periodically writes to the *w1_slave* file, so we simply use the cat 
 cat w1_slave
 ```
 
-This displays the following two lines of text. The output **t=** shows the temperature in degrees Celsius. A decimal point is needed after the first two digits. The temperature reading for this example is 24.125 degrees Celsius.
+This displays the following two lines of text. The output **t=** shows the temperature in degrees Celsius. A decimal point is needed after the first two digits in order to get a right reading, this is an important consideration for the project program. The temperature reading for this example is 24.125 degrees Celsius.
 
 ```
 72 01 4b 46 7f ff 0e 10 57 : crc=57 YES
