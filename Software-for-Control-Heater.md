@@ -1,0 +1,4 @@
+# Software for Controlling Heater
+This documentation will explain how to send signals to heater and control the water temperature.
+
+The function `timerEvent( QTimerEvent * )` is used to control heater. First, to send signals to heater, the [WiringPI library](http://wiringpi.com/) should be set up and GPIO 18 is for output. Then, use "if...else" statement to compare the current water temperature and aimed temperature. For instance, a user wants to use water of 40 degrees, when choosing this option, the current temperature, which equals to "inVal", is compared with 40. If it is less than 40 degrees, using `digitalWrite(1,1);` to send turn on signal to the heater. If not, using `digitalWrite(1,0);` to turn off the heater.
