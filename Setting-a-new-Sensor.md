@@ -1,5 +1,31 @@
 # Setting a new Sensor
 
-The temperature sensor that was implemented is a DS18B20. This sensor uses a One-Wire protocol, which allows to get the real temperature into the raspberry pi without adding any ADC reader, because it is already built in the sensor. The sensor can be configured to use 9, 10, 11, and 12 bits of resolution with the last value as the default one. 
+## Modify config.txt file
+First of all, the config.txt file needs to be modified in order to read the sensor.
 
-First of all, the config.txt file needs to be modified in order to read the sensor
+```
+cd /boot/config.txt
+sudo -s
+nano config.txt
+```
+Add the following line at the end of the file:
+
+```
+dtoverlay=w1-gpio
+```
+Exit the file and save changes.
+
+## Connect sensor to raspberry Pi
+
+Connect the sensor as it is described:
+
+1. Connect GPIO GND (Pin 6) on the Pi to the negative rail on A breadboard and connect GPIO 3.3V (Pin 1) on the Pi to the Positive rail on the breadboard.
+2. Plug the DS18B20 into your breadboard, ensuring that all three pins are in different rows.
+3. Connect DS18B20 GND (Pin 1) to the negative rail of the breadboard.
+4. Connect DS18B20 VDD (Pin 3) to the positive rail of the breadboard.
+5. Place a 4.7kΩ resistor between DS18B20 Data(Pin 2) and the positive rail.
+6. Finally, connect DS18B20 Data [Pin 2] to GPIO 4 [Pin 7] with a jumper wire.
+
+## Programming
+
+
