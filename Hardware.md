@@ -14,5 +14,5 @@ The PCB can be shown in the following image.
 
 ## Connection
  
-The connection between the relay and PCB is explained in the following image:
+The connection among the relay, raspberry Pi, and sensor is explained in the following image. The PCB basically works as a black box for inputs and outputs, and make connections safe.
 
