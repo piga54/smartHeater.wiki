@@ -21,6 +21,8 @@ As it is said in the title, this block is for monitoring purposes. It contains a
 
 
 ## Block 3: Automatic Controller
-In this block, [QPushButton](http://doc.qt.io/qt-4.8/qpushbutton.html)s are created to control the water temperature, for example, Button1 is created as: `     QPushButton *Button1 = new QPushButton(tr("20\260C"));`. The signal of Button1 is created as : `connect(Button1,SIGNAL(clicked()),SLOT(startProcess1()));`. When click the Button1, a temperature value will be set to 20 in function `startProcess1()`. Then, the output signal will be sent to heater. If the water temperature is less than 20 degrees, the status of heater will be on. If it is less than 20 degrees, the status will be off. Therefore, the water can remain about 20 degrees.
+In this block, [QPushButton](http://doc.qt.io/qt-4.8/qpushbutton.html)s are created to control the water temperature. There are three buttons for setting a desired temperature: 20°C, 40°C, and 60°C. For example, Button1 is created as: `     QPushButton *Button1 = new QPushButton(tr("20\260C"));`. The signal of Button1 is created as : `connect(Button1,SIGNAL(clicked()),SLOT(startProcess1()));`. When click the Button1, a temperature value will be set to 20 in function `startProcess1()`. Then, the output signal will be sent to heater. If the water temperature is less than 20 degrees, the status of heater will be on. If it is less than 20 degrees, the status will be off. Therefore, the water can remain about 20 degrees.
+
+There is also a *TURN OFF* button for turning off the heater immediately no matter what.
 Afterwards, 
 ## Block 4: Manual Controller
