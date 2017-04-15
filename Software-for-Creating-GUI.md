@@ -17,7 +17,7 @@ In addition, [setStyleSheet](http://doc.qt.io/qt-4.8/stylesheet-examples.html) i
 
 
 ## Block 1: Temperature Curve
-
+First, set the axis of the plot (temperature-time). To plot the temperature in real time, the function `timerEvent( QTimerEvent * )`is called frequently. As the temperature value is read in the function `double test (double *a)`, a pointer is used to store the data.
 
 ## Block 2: Monitor
 As it is said in the title, this block is for monitoring purposes. It contains a LED (made with a Push Button) that indicates whether the heater is on or off, a label displaying the current temperature, and a thermometer.
