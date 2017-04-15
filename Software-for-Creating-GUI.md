@@ -15,7 +15,9 @@ In addition, [setStyleSheet](http://doc.qt.io/qt-4.8/stylesheet-examples.html) i
 ## Block 1: Temperature Curve
 
 
-## Block 2: Thermometer
+## Block 2: Monitor
+As it is said in the title, this block is for monitoring purposes. It contains a LED (made with a Push Button) that indicates whether the heater is on or off, a label displaying the current temperature, and a thermometer.
+
 
 
 ## Block 3: Automatic Controller
