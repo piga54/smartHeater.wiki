@@ -1,7 +1,9 @@
 # Software
-The GUI of the application includes 4 main blocks which are temperature curve, monitor, automatic controller and manual controller
+This documentation will explain how to create GUI and how to control water temperature.
 
 ## Software for Creating GUI
+
+The GUI of the application includes 4 main blocks which are temperature curve, monitor, automatic controller and manual controller.
 
 ### Setting Layout
 [QWidget](http://doc.qt.io/qt-4.8/qwidget.html) class is used to provide interface objects for all components in GUI. First of all, [QHBoxLayout](http://doc.qt.io/qt-4.8/qhboxlayout.html) and [QVBoxLayout](http://doc.qt.io/qt-4.8/qvboxlayout.html) are used to set the frame. The temperature curve is at the left side of the screen while other components are at right side. 
@@ -29,3 +31,9 @@ In this block, [QPushButton](http://doc.qt.io/qt-4.8/qpushbutton.html)s are crea
 
 ### Block 4: Manual Controller
 [QwtKnob](http://qwt.sourceforge.net/class_qwt_knob.html) is used to create a new knob and users can manually set the aimed water temperature, the range is set from 0 to 80 degrees. Here, the current value of the knob is also displayed in the screen which is easier for users to see the specific temperature.
+
+## Software for Controlling Heater
+This part will explain how to send signals to heater and control the water temperature.
+
+The function timerEvent( QTimerEvent * ) is used to control heater. First, to send signals to heater, the WiringPI library should be set up and GPIO 18 is for output. Then, use "if...else" statement to compare the current water temperature and aimed temperature. For instance, a user wants to use water of 40 degrees, when choosing this option, the current temperature, which equals to "inVal", is compared with 40. If it is less than 40 degrees, using digitalWrite(1,1); to send turn on signal to the heater. If not, using digitalWrite(1,0); to turn off the heater.
+
