@@ -1,5 +1,5 @@
 # Software for Creating GUI
-The GUI of the application includes 4 main blocks which are temperature curve, thermometer, automatic controller and manual controller
+The GUI of the application includes 4 main blocks which are temperature curve, monitor, automatic controller and manual controller
 
 ## Setting Layout
 [QWidget](http://doc.qt.io/qt-4.8/qwidget.html) class is used to provide interface objects for all components in GUI. First of all, [QHBoxLayout](http://doc.qt.io/qt-4.8/qhboxlayout.html) and [QVBoxLayout](http://doc.qt.io/qt-4.8/qvboxlayout.html) are used to set the frame. The temperature curve is at the left side of the screen while other components are at right side. 
